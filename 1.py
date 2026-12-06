@@ -11,9 +11,15 @@ for v in input:
         continue
     cts[v] += 1
 
-top_3 = list(map(int, sorted(cts, key=lambda v: cts[v])))[:3]
-res = top_3[0]
-for id in top_3[1:]:
-    res *= id
+sorted_ids = list(map(int, sorted(cts, key=lambda v: cts[v])))
+top_3 = sorted_ids[-3:]
 
-print(res)
+for id in sorted_ids[-2:]:
+    top_3 *= id
+
+bottom_3 = sorted_ids[:3]
+
+for id in sorted_ids[-2:]:
+    top_3 *= id
+
+print(top_3, bottom_3)
