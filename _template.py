@@ -12,7 +12,7 @@ with open(".env") as f_env:
 
 SESSION, EMAIL = environ["AOC_SESSION"], environ["EMAIL"]
 
-def get_day_input(day: str) -> list[str]:
+def get_day_input(day: str) -> str:
     if int(day) > 12:
         raise ValueError("Only goes from days 1-12")
     try:
