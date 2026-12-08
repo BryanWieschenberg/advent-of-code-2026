@@ -17,7 +17,7 @@ def get_day_input(day: str) -> list[str]:
         raise ValueError("Only goes from days 1-12")
     try:
         with open(f"inputs/{day}.txt") as f:
-            return f.read().splitlines()
+            return f.read()
     except FileNotFoundError:
         req = Request(
             f"https://adventofcode.com/2026/day/{day}/input",
@@ -31,4 +31,4 @@ def get_day_input(day: str) -> list[str]:
             input = resp.read().decode("utf-8")
             with open(f"inputs/{day}.txt", "w") as f:
                 f.write(input)
-            return input.splitlines()
+            return input

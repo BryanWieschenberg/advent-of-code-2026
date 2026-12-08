@@ -224,3 +224,7 @@ __marimo__/
 
 # Cached inputs folder
 inputs/
+
+# Extras
+*.code-workspace
+*.ignore.*
